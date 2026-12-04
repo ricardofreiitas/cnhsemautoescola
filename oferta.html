@@ -7,7 +7,7 @@
 <title>Guia CNH Sem Autoescola: do app até a carteira, pela regra nova | Edição 2027</title>
 <meta name="description" content="Passo a passo para tirar a CNH pela regra nova (Res. Contran 1.020/2025): custos, sites dos 27 DETRANs, plano de 14 dias, 150 questões comentadas e 3 simulados. PDF na hora.">
 <meta property="og:title" content="CNH Sem Autoescola: o passo a passo do app até a carteira">
-<meta property="og:image" content="capa-ebook.jpg">
+<meta property="og:image" content="https://ricardofreiitas.github.io/cnhsemautoescola/capa-ebook.jpg">
 <script>document.documentElement.className="js"</script>
 <link rel="icon" href="favicon.png">
 <link rel="preload" as="image" href="capa-ebook.jpg">
@@ -68,12 +68,12 @@
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-h rev"><p class="eyebrow">Por dentro</p><h2>Veja algumas páginas</h2><p>56 páginas em A4, para ler no celular, no computador ou imprimir.</p></div>
+  <div class="sec-h rev"><p class="eyebrow">Por dentro</p><h2>Veja algumas páginas</h2><p>56 páginas em A4, para ler no celular, no computador ou imprimir. Toque ou clique numa página para ampliar.</p></div>
   <div class="miolo rev">
-    <img src="miolo-1.jpg" alt="Página do passo a passo" loading="lazy">
-    <img src="miolo-2.jpg" alt="Página de resumo de infrações" loading="lazy">
-    <img src="miolo-3.jpg" alt="Página de questões comentadas" loading="lazy">
-    <img src="miolo-4.jpg" alt="Página de gabarito comentado" loading="lazy">
+    <a href="miolo-1.jpg"><img src="miolo-1.jpg" alt="Página do passo a passo" loading="lazy"></a>
+    <a href="miolo-2.jpg"><img src="miolo-2.jpg" alt="Página de resumo de infrações" loading="lazy"></a>
+    <a href="miolo-3.jpg"><img src="miolo-3.jpg" alt="Página de questões comentadas" loading="lazy"></a>
+    <a href="miolo-4.jpg"><img src="miolo-4.jpg" alt="Página de gabarito comentado" loading="lazy"></a>
   </div>
 </div></section>
 
@@ -135,6 +135,14 @@
   <details><summary>Isto é do DETRAN?</summary><p>Não. É um material de estudo independente, sem vínculo com o DETRAN, a Senatran ou o Contran.</p></details>
 </div></section>
 
+<dialog class="zoom" id="zoom" aria-label="Páginas do guia em tamanho grande">
+  <button class="zx" aria-label="Fechar">×</button>
+  <div class="zf"></div>
+  <button class="zs" data-d="-1" aria-label="Página anterior">‹</button>
+  <button class="zs" data-d="1" aria-label="Próxima página">›</button>
+  <p class="zl" aria-live="polite"></p>
+</dialog>
+
 <div class="fixo" id="fixo"><a class="btn compra" href="#"><span>Quero o guia por R$ <span class="preco-txt">19,90</span> →</span></a></div>
 
 <footer><div class="wrap">
@@ -152,6 +160,27 @@ addEventListener("scroll", () => {
   const r = comprar.getBoundingClientRect();
   fixo.style.display = scrollY > 600 && (r.top > innerHeight || r.bottom < 0) ? "block" : "none";
 });
+
+// Pop-up das páginas: fita horizontal com uma página por tela. O dedo desliza; setas e ← → trocam; ×, Esc ou clique fora fecham.
+const zoom = document.getElementById("zoom"), fita = zoom.querySelector(".zf"), pags = [...document.querySelectorAll(".miolo a")];
+const atual = () => Math.round(fita.scrollLeft / fita.clientWidth);
+const vai = (k, suave) => fita.scrollTo({ left: Math.max(0, Math.min(pags.length - 1, k)) * fita.clientWidth, behavior: suave && !calmo ? "smooth" : "instant" });
+const legenda = () => {
+  if (!zoom.open) return;  // a rolagem ainda avisa depois de fechar, e fechado não há largura para calcular a página
+  const k = atual();
+  zoom.querySelector(".zl").textContent = `${pags[k].firstElementChild.alt} · ${k + 1} de ${pags.length}`;
+  zoom.querySelectorAll(".zs").forEach(b => b.style.visibility = (k + +b.dataset.d) in pags ? "" : "hidden");  // sem seta na ponta
+};
+pags.forEach((a, k) => a.onclick = e => {
+  e.preventDefault();
+  // as páginas grandes só entram na primeira abertura, para não pesar o carregamento da página
+  if (!fita.firstChild) fita.append(...pags.map(p => { const d = document.createElement("div"), im = p.firstElementChild.cloneNode(); im.loading = "eager"; d.append(im); return d; }));
+  zoom.showModal(); vai(k); legenda();
+});
+fita.onscroll = legenda;
+zoom.onclick = e => { const d = e.target.dataset.d; d ? vai(atual() + +d, true) : e.target.tagName !== "IMG" && zoom.close(); };
+// no documento, não no pop-up: a seta que some na ponta perde o foco e a tecla deixaria de chegar
+addEventListener("keydown", e => { const d = zoom.open && { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(atual() + d, true); } });
 </script>
 </body>
 </html>

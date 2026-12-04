@@ -199,9 +199,29 @@ img{max-width:100%;display:block}
 .sumario li::before{content:counter(s,decimal-leading-zero);font:500 22px/1.2 var(--serif);color:var(--gold)}
 .sumario b{display:block;font-weight:600}
 .sumario span{font-size:15px;color:var(--mut)}
-.miolo{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.miolo img{width:100%;border-radius:10px;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--line);transition:transform .3s}
-.miolo img:hover{transform:translateY(-10px) rotate(-1.2deg)}
+.miolo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.miolo a{position:relative;display:block;border-radius:10px;cursor:zoom-in;transition:transform .3s}
+.miolo a::after{content:"Ampliar";position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.04em;color:var(--gold2);background:rgba(9,12,18,.86);border:1px solid var(--line2)}
+.miolo img{display:block;width:100%;border-radius:10px;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--line)}
+@media(hover:hover){.miolo a:hover{transform:translateY(-10px) rotate(-1.2deg)}}
+
+/* pop-up das páginas: fita horizontal com uma página por tela; página mais alta que a tela rola dentro do pop-up */
+html:has(dialog[open]){overflow:hidden}
+.zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#06080C;color:var(--txt)}
+.zoom[open]{display:flex;flex-direction:column;animation:sobe .3s ease}
+.zf{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.zf::-webkit-scrollbar{display:none}
+.zf div{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;scroll-snap-align:center;scroll-snap-stop:always}
+.zf div::before,.zf div::after{content:"";flex:1 0 20px}  /* centra a página baixa e dá respiro na que rola */
+.zf img{flex:none;width:min(92vw,820px);border-radius:8px;box-shadow:0 40px 90px -30px #000,0 0 0 1px var(--line)}
+.zoom button{position:absolute;z-index:1;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(19,24,35,.9);color:var(--txt);font:400 26px/1 var(--sans);cursor:pointer}
+.zoom button:hover,.zoom button:focus-visible{border-color:var(--gold);color:var(--gold2);outline:0}
+.zx{top:11px;right:14px}
+.zs{top:50%;margin-top:-23px}
+.zs[data-d="-1"]{left:14px}
+.zs[data-d="1"]{right:14px}
+.zl{flex:none;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:1.35;color:var(--mut)}
+@media(hover:none){.zs{display:none}.zl::after{content:"deslize para o lado";display:block;font-size:12px;letter-spacing:.04em;color:var(--gold)}}
 
 /* perguntas frequentes */
 details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -242,7 +262,7 @@ footer b,footer a{color:var(--txt)}
   .nums div:nth-child(n+3){border-top:1px solid var(--line)}
   .sumario{grid-template-columns:1fr}
   .miolo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -22px;padding:6px 22px 20px}
-  .miolo img{flex:none;width:68%;scroll-snap-align:center}
+  .miolo a{flex:none;width:68%;scroll-snap-align:center}
   .oferta{grid-template-columns:1fr;gap:10px;padding:28px 22px}
   .oferta .livro{max-width:210px}
   .quiz-card{padding:22px 18px 24px}
